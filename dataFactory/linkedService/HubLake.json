@@ -1,0 +1,15 @@
+{
+  "name": "HubLake",
+  "properties": {
+    "type": "AzureBlobFS",
+    "typeProperties": {
+      "url": "@{linkedService().storageUrl}"
+    },
+    "parameters": {
+      "storageUrl": {
+        "type": "String"
+      }
+    },
+    "annotations": []
+  }
+}

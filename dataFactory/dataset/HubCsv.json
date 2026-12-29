@@ -1,0 +1,50 @@
+{
+  "name": "HubCsv",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "HubLake",
+      "type": "LinkedServiceReference",
+      "parameters": {
+        "storageUrl": {
+          "value": "@dataset().storageUrl",
+          "type": "Expression"
+        }
+      }
+    },
+    "parameters": {
+      "storageUrl": {
+        "type": "String"
+      },
+      "fileSystem": {
+        "type": "String"
+      },
+      "folder": {
+        "type": "String"
+      },
+      "fileName": {
+        "type": "String"
+      }
+    },
+    "type": "DelimitedText",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": {
+          "value": "@dataset().fileSystem",
+          "type": "Expression"
+        },
+        "folderPath": {
+          "value": "@dataset().folder",
+          "type": "Expression"
+        },
+        "fileName": {
+          "value": "@dataset().fileName",
+          "type": "Expression"
+        }
+      },
+      "columnDelimiter": ",",
+      "firstRowAsHeader": true
+    },
+    "schema": []
+  }
+}

@@ -1,0 +1,3 @@
+order_id,customer_id,amount,updated_at
+O100,C10,120.00,2025-01-01T10:00:00Z
+O101,C20,85.50,2025-01-01T11:00:00Z

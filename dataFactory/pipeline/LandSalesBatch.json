@@ -1,0 +1,102 @@
+{
+  "name": "LandSalesBatch",
+  "properties": {
+    "parameters": {
+      "storageUrl": {
+        "type": "String"
+      },
+      "sourceContainer": {
+        "type": "String"
+      },
+      "targetContainer": {
+        "type": "String"
+      },
+      "batchFile": {
+        "type": "String"
+      },
+      "batchDate": {
+        "type": "String"
+      }
+    },
+    "activities": [
+      {
+        "name": "CopySalesToBronze",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30
+        },
+        "typeProperties": {
+          "source": {
+            "type": "DelimitedTextSource",
+            "storeSettings": {
+              "type": "AzureBlobFSReadSettings",
+              "recursive": false
+            },
+            "formatSettings": {
+              "type": "DelimitedTextReadSettings"
+            }
+          },
+          "sink": {
+            "type": "DelimitedTextSink",
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            },
+            "formatSettings": {
+              "type": "DelimitedTextWriteSettings",
+              "fileExtension": ".csv"
+            }
+          },
+          "enableStaging": false
+        },
+        "inputs": [
+          {
+            "referenceName": "HubCsv",
+            "type": "DatasetReference",
+            "parameters": {
+              "storageUrl": {
+                "value": "@pipeline().parameters.storageUrl",
+                "type": "Expression"
+              },
+              "fileSystem": {
+                "value": "@pipeline().parameters.sourceContainer",
+                "type": "Expression"
+              },
+              "folder": "incoming",
+              "fileName": {
+                "value": "@pipeline().parameters.batchFile",
+                "type": "Expression"
+              }
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "HubCsv",
+            "type": "DatasetReference",
+            "parameters": {
+              "storageUrl": {
+                "value": "@pipeline().parameters.storageUrl",
+                "type": "Expression"
+              },
+              "fileSystem": {
+                "value": "@pipeline().parameters.targetContainer",
+                "type": "Expression"
+              },
+              "folder": {
+                "value": "@concat('orders/',pipeline().parameters.batchDate)",
+                "type": "Expression"
+              },
+              "fileName": {
+                "value": "@pipeline().parameters.batchFile",
+                "type": "Expression"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
